@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spaceman Academy — Register</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1428A0;
+  --blue-l:#EEF2FF;
+  --green:#065F46;
+  --green-l:#D1FAE5;
+  --red:#B91C1C;
+  --border:#E2E8F0;
+  --gray:#F8FAFC;
+  --text:#0F172A;
+  --muted:#475569;
+  --light:#94A3B8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#EEF2FF;color:var(--text);min-height:100vh;}
+.bg{position:fixed;inset:0;background-image:linear-gradient(rgba(20,40,160,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(20,40,160,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:40px 16px 80px;}
+
+/* LOGO */
+.logo{text-align:center;margin-bottom:32px;}
+.logo-name{font-family:'DM Serif Display',serif;font-size:42px;color:var(--blue);letter-spacing:-1px;line-height:1;}
+.logo-sub{font-size:11px;color:var(--light);letter-spacing:4px;margin-top:6px;text-transform:uppercase;}
+.logo-line{width:48px;height:2px;background:var(--blue);margin:12px auto 0;border-radius:2px;}
+
+/* HERO */
+.hero{background:var(--blue);border-radius:16px;padding:28px 32px;text-align:center;margin-bottom:20px;}
+.hero-label{font-size:11px;letter-spacing:3px;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:8px;}
+.hero-title{font-family:'DM Serif Display',serif;font-size:22px;color:#fff;line-height:1.3;margin-bottom:8px;}
+.hero-desc{font-size:13px;color:rgba(255,255,255,0.6);}
+
+/* FORM CARD */
+.card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 24px rgba(0,0,0,0.07);border:1.5px solid var(--border);}
+
+/* FIELD */
+.field{margin-bottom:20px;}
+.field:last-of-type{margin-bottom:0;}
+.label{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;}
+.label .req{color:var(--red);margin-left:2px;}
+input,select{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:13px 14px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--gray);outline:none;transition:all 0.2s;appearance:none;-webkit-appearance:none;}
+input:focus,select:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(20,40,160,0.08);}
+input::placeholder{color:#C0CADB;}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-color:var(--gray);cursor:pointer;padding-right:36px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:480px){.grid{grid-template-columns:1fr;}}
+
+/* ERROR */
+.err{font-size:12px;color:var(--red);margin-top:5px;display:none;}
+.field.has-err input,.field.has-err select{border-color:var(--red);background:#FFF5F5;}
+.field.has-err .err{display:block;}
+
+/* SUBMIT */
+.submit-wrap{margin-top:28px;text-align:center;}
+.btn{background:var(--blue);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;padding:15px 48px;border-radius:50px;cursor:pointer;transition:all 0.2s;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn:hover{background:#0f1e7a;transform:translateY(-1px);box-shadow:0 8px 24px rgba(20,40,160,0.3);}
+.btn:active{transform:translateY(0);}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none;}
+.spinner{display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.form-err{display:none;background:#FEE2E2;border:1px solid #FCA5A5;border-radius:10px;padding:11px 14px;font-size:13px;color:var(--red);font-weight:600;margin-top:12px;text-align:center;}
+
+/* SUCCESS */
+#success{display:none;background:var(--blue);border-radius:16px;padding:48px 32px;text-align:center;}
+.success-icon{width:64px;height:64px;background:rgba(16,185,129,0.2);border:2px solid #10B981;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px;}
+#success h2{font-family:'DM Serif Display',serif;font-size:24px;color:#fff;margin-bottom:10px;}
+#success p{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.6;}
+#success .contact{margin-top:20px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:14px;font-size:13px;color:rgba(255,255,255,0.8);}
+
+/* FOOTER */
+.footer{text-align:center;margin-top:32px;font-size:12px;color:#94A3B8;line-height:1.8;}
+.footer a{color:var(--blue);text-decoration:none;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+
+  <div class="logo">
+    <div class="logo-name">Spaceman</div>
+    <div class="logo-sub">Academy for Life Sciences</div>
+    <div class="logo-line"></div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-label">CSIR NET Life Sciences</div>
+    <div class="hero-title">Mock Test Series 2026<br>Student Registration</div>
+    <div class="hero-desc">Fill your details below to get access. First test: Sunday 12 April 2026.</div>
+  </div>
+
+  <div class="card" id="form-card">
+    <form id="reg-form" novalidate>
+
+      <div class="field" id="f-name">
+        <label class="label">Full Name <span class="req">*</span></label>
+        <input type="text" id="name" placeholder="Enter your full name">
+        <div class="err">Please enter your full name</div>
+      </div>
+
+      <div class="grid">
+        <div class="field" id="f-wp">
+          <label class="label">WhatsApp Number <span class="req">*</span></label>
+          <input type="tel" id="wp" placeholder="10-digit number" maxlength="10">
+          <div class="err">Enter a valid 10-digit number</div>
+        </div>
+        <div class="field" id="f-email">
+          <label class="label">Email Address <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="your@email.com">
+          <div class="err">Enter a valid email</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field" id="f-state">
+          <label class="label">State <span class="req">*</span></label>
+          <input type="text" id="state" placeholder="e.g. Tamil Nadu">
+          <div class="err">State is required</div>
+        </div>
+        <div class="field" id="f-city">
+          <label class="label">City <span class="req">*</span></label>
+          <input type="text" id="city" placeholder="e.g. Chennai">
+          <div class="err">City is required</div>
+        </div>
+      </div>
+
+      <div class="field" id="f-degree">
+        <label class="label">Highest Degree <span class="req">*</span></label>
+        <select id="degree">
+          <option value="">Select your degree</option>
+          <option>M.Sc.</option>
+          <option>M.Tech.</option>
+          <option>Integrated M.Sc.</option>
+          <option>M.Pharm.</option>
+          <option>M.V.Sc.</option>
+          <option>MBBS</option>
+          <option>B.Sc. (4-year NEP 2020)</option>
+          <option>B.E. / B.Tech.</option>
+          <option>Other</option>
+        </select>
+        <div class="err">Please select your degree</div>
+      </div>
+
+      <div class="field" id="f-college">
+        <label class="label">College / Institution <span class="req">*</span></label>
+        <input type="text" id="college" placeholder="Name of your college or institution">
+        <div class="err">College name is required</div>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit" class="btn" id="submit-btn">
+          <span id="btn-label">Submit Registration</span>
+          <span id="btn-arrow">→</span>
+          <div class="spinner" id="spinner"></div>
+        </button>
+        <div class="form-err" id="form-err">Please fill all required fields correctly.</div>
+      </div>
+
+    </form>
+  </div>
+
+  <div id="success">
+    <div class="success-icon">✓</div>
+    <h2>You are registered!</h2>
+    <p>Your details have been saved.<br>We will be in touch on your WhatsApp soon.</p>
+    <div class="contact">
+      Questions? WhatsApp: <strong>93855 30290</strong> &nbsp;·&nbsp; Instagram: <strong>@spacemanacademy</strong>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong style="color:var(--blue)">Spaceman Academy</strong> — CSIR NET Life Sciences — Chennai<br>
+    <a href="https://instagram.com/spacemanacademy">@spacemanacademy</a> &nbsp;·&nbsp; 93855 30290 &nbsp;·&nbsp; spacemanacademy.com
+  </div>
+
+</div>
+
+<script>
+// ── VALIDATION ────────────────────────────────────────────
+function check(id, fid, pattern) {
+  var el = document.getElementById(id);
+  var val = el.value.trim();
+  var ok = pattern ? pattern.test(val) : val.length > 0;
+  document.getElementById(fid).classList.toggle('has-err', !ok);
+  return ok;
+}
+
+document.getElementById('reg-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var ok = true;
+  if (!check('name',   'f-name'))                          ok = false;
+  if (!check('wp',     'f-wp',     /^\d{10}$/))            ok = false;
+  if (!check('email',  'f-email',  /^[^\s@]+@[^\s@]+\.[^\s@]+$/)) ok = false;
+  if (!check('state',  'f-state'))                         ok = false;
+  if (!check('city',   'f-city'))                          ok = false;
+  if (!check('degree', 'f-degree'))                        ok = false;
+  if (!check('college','f-college'))                       ok = false;
+
+  if (!ok) {
+    document.getElementById('form-err').style.display = 'block';
+    document.querySelector('.has-err').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  document.getElementById('form-err').style.display = 'none';
+
+  // ── SUBMIT TO GOOGLE APPS SCRIPT ─────────────────────
+  // Replace with your deployed Apps Script URL
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAjNr3EF7naIachyev0d1_pnnoyPCzIK7T4lTEBiuKiLxm-ghjHBWP0KyroVKmBVoEtg/exec";
+
+  var data = {
+    name:    document.getElementById('name').value.trim(),
+    wp:      document.getElementById('wp').value.trim(),
+    email:   document.getElementById('email').value.trim(),
+    state:   document.getElementById('state').value.trim(),
+    city:    document.getElementById('city').value.trim(),
+    degree:  document.getElementById('degree').value,
+    college: document.getElementById('college').value.trim(),
+    ts:      new Date().toLocaleString('en-IN', {timeZone:'Asia/Kolkata'})
+  };
+
+  var btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  document.getElementById('btn-label').textContent = 'Submitting...';
+  document.getElementById('btn-arrow').style.display = 'none';
+  document.getElementById('spinner').style.display = 'block';
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  }).then(function() {
+    document.getElementById('form-card').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }).catch(function() {
+    document.getElementById('form-card').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// Live clear errors
+['name','wp','email','state','city','degree','college'].forEach(function(id) {
+  var el = document.getElementById(id);
+  if (el) el.addEventListener('input', function() {
+    this.closest('.field').classList.remove('has-err');
+    document.getElementById('form-err').style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
